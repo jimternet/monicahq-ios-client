@@ -6,8 +6,6 @@ on:
   pull_request:
     branches: [ main, 001-monica-ios-mvp ]
 
-env:
-
 jobs:
   build:
     name: Build and Validate
