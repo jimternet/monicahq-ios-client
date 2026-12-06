@@ -7,21 +7,15 @@ on:
     branches: [ main, 001-monica-ios-mvp ]
 
 env:
-  XCODE_VERSION: '15.2'
-  IOS_SIMULATOR: 'iPhone 15'
-  IOS_VERSION: '17.2'
 
 jobs:
   build:
     name: Build and Validate
-    runs-on: macos-14
+    runs-on: macos-15
 
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
-
-    - name: Select Xcode version
-      run: sudo xcode-select -s /Applications/Xcode_${{ env.XCODE_VERSION }}.app/Contents/Developer
 
     - name: Show Xcode version
       run: xcodebuild -version
@@ -41,7 +35,7 @@ jobs:
           -project K.xcodeproj \
           -scheme MonicaClient \
           -sdk iphonesimulator \
-          -destination "platform=iOS Simulator,name=${{ env.IOS_SIMULATOR }},OS=${{ env.IOS_VERSION }}" \
+          -destination "generic/platform=iOS Simulator" \
           -configuration Debug \
           CODE_SIGN_IDENTITY="" \
           CODE_SIGNING_REQUIRED=NO \
@@ -60,7 +54,7 @@ jobs:
 
   lint:
     name: SwiftLint
-    runs-on: macos-14
+    runs-on: macos-15
 
     steps:
     - name: Checkout code
@@ -77,7 +71,7 @@ jobs:
   # Uncomment when tests are added
   # test:
   #   name: Run Tests
-  #   runs-on: macos-14
+  #   runs-on: macos-15
   #   needs: build
   #
   #   steps:
@@ -93,7 +87,7 @@ jobs:
   #         -project K.xcodeproj \
   #         -scheme MonicaClient \
   #         -sdk iphonesimulator \
-  #         -destination "platform=iOS Simulator,name=${{ env.IOS_SIMULATOR }},OS=${{ env.IOS_VERSION }}" \
+  #         -destination "generic/platform=iOS Simulator" \
   #         -enableCodeCoverage YES \
   #         CODE_SIGN_IDENTITY="" \
   #         CODE_SIGNING_REQUIRED=NO \
